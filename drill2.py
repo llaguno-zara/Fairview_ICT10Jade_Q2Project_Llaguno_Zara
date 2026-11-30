@@ -1,0 +1,23 @@
+from pyscript import display, document
+
+def add_brand(e):
+    document.getElementById('outpu1').innerHTML = ""
+
+    g10 = {'Zara Llaguno','Cheree Mendoza','Therese Reyes','Ysabel Valerio', 'Jilliane Tech'}
+    g9 = {'Alex Llaguno','Orange Mendoza','Tom Holland','Andrew Garfield', 'Tobey Maguire'}
+    g8 = {'Chris Evans','Chris Hemsworth','Scarlett Johansson','Mark Ruffalo', 'Robert Downey Jr.'}
+    g7 = {'Jeremy Renner','Benedict Cumberbatch','Tom Hiddleston','Samuel Jackson', 'Paul Rudd'}
+
+    input_name = document.getElementById('input1').value
+    input_name2 = document.getElementById('input2').value
+
+    new_student_set = {input_name + " " + input_name2}
+
+    all_names = g10 | new_student_set | g9 | g8 | g7
+
+    total_names = len(g10 | new_student_set | g9 | g8 | g7)
+
+    name_list = "<br>".join(sorted(all_names))
+
+    document.getElementById('output1').innerHTML = f'All members: <br> {name_list}'
+    document.getElementById('output2').innerHTML = f'Total number of members: {total_names}'
